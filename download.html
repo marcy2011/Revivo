@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#000000" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Revivo" />
+<link rel="manifest" href="manifest.json" />
+<link rel="canonical" href="https://revivo.altervista.org/download" />
+<script>
+(function () {
+  var p = window.location.pathname;
+  if (/\/download\.html$/i.test(p)) {
+    try { window.history.replaceState(null, "", p.replace(/\.html$/i, "") + window.location.search + window.location.hash); } catch (e) { }
+  }
+})();
+</script>
+<script>
+(function () {
+  var isStandalone = window.navigator.standalone === true || window.matchMedia("(display-mode: standalone)").matches;
+  if (isStandalone) { document.documentElement.classList.add("pwa-boot"); }
+  window.__revivoStandalone = isStandalone;
+})();
+</script>
+<link rel="apple-touch-icon" href="revivo.webp" />
+<link rel="apple-touch-icon" sizes="180x180" href="revivo.webp" />
+<link rel="apple-touch-icon" sizes="152x152" href="revivo.webp" />
+<link rel="apple-touch-icon" sizes="120x120" href="revivo.webp" />
+<link rel="apple-touch-startup-image" href="splash-ios-1320x2868.png" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+<link rel="apple-touch-startup-image" href="splash-ios-1290x2796.png" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+<link rel="apple-touch-startup-image" href="splash-ios-1284x2778.png" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+<link rel="apple-touch-startup-image" href="splash-ios-1260x2736.png" media="(device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+<link rel="apple-touch-startup-image" href="splash-ios-1242x2688.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+<link rel="apple-touch-startup-image" href="splash-ios-1206x2622.png" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+<link rel="apple-touch-startup-image" href="splash-ios-1179x2556.png" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+<link rel="apple-touch-startup-image" href="splash-ios-1170x2532.png" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+<link rel="apple-touch-startup-image" href="splash-ios-1125x2436.png" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+<link rel="apple-touch-startup-image" href="splash-ios-1080x2340.png" media="(device-width: 360px) and (device-height: 780px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+<link rel="apple-touch-startup-image" href="splash-ios-828x1792.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+<link rel="apple-touch-startup-image" href="splash-ios-750x1334.png" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+<link rel="apple-touch-startup-image" href="splash-ios-640x1136.png" media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+<link rel="icon" type="image/x-icon" href="revivo.webp" />
+<title id="page-title">Revivo · Scarica l'app</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+*:focus, button:focus, input:focus, textarea:focus { outline: none; }
+img, video, canvas, picture, a { -webkit-touch-callout: none !important; -webkit-user-select: none; user-select: none; -webkit-user-drag: none; }
+input, textarea, [contenteditable] { -webkit-user-select: text !important; user-select: text !important; }
+:root {
+  color-scheme: dark;
+  --bg: #0a0a0c; --surface: #1c1c1e; --surface-light: #2c2c2e;
+  --accent: #818cf8; --accent-light: #a78bfa; --accent-dark: #6366f1; --accent-glow: rgba(129, 140, 248, 0.35);
+  --text: #f5f5f7; --text-secondary: #98989f; --border: rgba(255, 255, 255, 0.08);
+  --radius: 20px; --radius-sm: 12px;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1); --warning-color: #ffcc00;
+}
+html, body { width: 100%; height: 100%; min-height: 100vh; margin: 0; padding: 0; background: var(--bg) !important; color: var(--text); font-family: var(--font); -webkit-font-smoothing: antialiased; line-height: 1.5; overflow-x: hidden; }
+html { background: #0a0a0c !important; }
+body { background: #0a0a0c !important; }
+::selection { background: #818cf8; color: #fff; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: none; }
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #0a0a0c; }
+::-webkit-scrollbar-thumb { background: #2c2c2e; border-radius: 10px; }
+h1, h2, h3 { font-weight: 700; letter-spacing: -0.02em; }
+h1 { font-size: clamp(2.4rem, 8vw, 4.2rem); line-height: 1.1; }
+h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); margin-bottom: 0.5rem; }
+.subtitle { font-size: clamp(1rem, 1.2vw, 1.2rem); color: var(--text-secondary); max-width: 600px; }
+.container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+.btn-primary { display: inline-flex; align-items: center; gap: 10px; padding: 14px 34px; border-radius: 100px; border: none; background: var(--accent); color: #fff; font-weight: 600; font-size: 1.05rem; cursor: pointer; transition: all var(--transition); box-shadow: 0 8px 30px var(--accent-glow); }
+.btn-primary:hover { transform: scale(1.02); box-shadow: 0 12px 40px var(--accent-glow); }
+.btn-primary:active { transform: scale(0.97); }
+.btn-secondary { display: inline-flex; align-items: center; gap: 10px; padding: 14px 32px; border-radius: 100px; background: var(--surface); border: 1px solid var(--border); color: var(--text); font-weight: 600; font-size: 1.05rem; cursor: pointer; transition: all var(--transition); }
+.btn-secondary:hover { background: var(--surface-light); }
+.section-label { display: flex; align-items: center; gap: 10px; font-weight: 600; color: var(--accent); text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.04em; margin-bottom: 12px; }
+.section-label::before { content: ""; width: 24px; height: 2px; background: var(--accent); border-radius: 4px; }
+.card { background: var(--surface); border-radius: var(--radius); padding: 32px 28px; border: 1px solid var(--border); transition: all var(--transition); text-align: left; height: auto; }
+.card:hover { border-color: rgba(255, 255, 255, 0.12); transform: translateY(-4px); box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4); }
+.card h3 { font-size: 1.2rem; margin-bottom: 8px; }
+.card p { color: var(--text-secondary); font-size: 0.95rem; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 24px; align-items: start; }
+.grid-2 .card .icon { width: 48px; height: 48px; border-radius: var(--radius-sm); background: rgba(129, 140, 248, 0.1); display: flex; align-items: center; justify-content: center; margin-bottom: 18px; color: var(--accent); }
+.grid-2 .card .icon svg { width: 28px; height: 28px; fill: none; stroke: none; }
+.grid-2 .card .icon svg path { fill: var(--accent); }
+.btn-group { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+.btn-group .btn-primary, .btn-group .btn-secondary { flex: 0 1 auto; }
+.ios-instructions { background: var(--surface); border-radius: var(--radius); padding: 28px; border: 1px solid var(--border); margin-top: 16px; }
+.ios-instructions ol { padding-left: 24px; color: var(--text-secondary); margin-top: 8px; }
+.ios-instructions ol li { margin-bottom: 8px; }
+.ios-instructions strong { color: var(--text); font-weight: 700; }
+.warning-toggle { margin-top: 16px; border-left: 4px solid var(--warning-color); border-radius: 8px; background: rgba(255, 200, 50, 0.06); cursor: pointer; user-select: none; transition: background 0.2s ease; overflow: hidden; }
+.warning-toggle:hover { background: rgba(255, 200, 50, 0.1); }
+.warning-toggle-header { padding: 16px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-weight: 600; color: var(--warning-color); font-size: 0.95rem; }
+.warning-toggle-header .header-left { display: flex; align-items: center; gap: 8px; }
+.warning-toggle-header .header-left svg { width: 22px; height: 22px; flex-shrink: 0; }
+.warning-toggle-header .header-left svg circle { stroke: var(--warning-color); }
+.warning-toggle-header .header-left svg path { stroke: var(--warning-color); }
+.warning-toggle-header .header-left svg circle:last-child { fill: var(--warning-color); }
+.warning-toggle-header .arrow { display: flex; align-items: center; transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); color: var(--text-secondary); flex-shrink: 0; }
+.warning-toggle-header .arrow svg { width: 20px; height: 20px; fill: var(--text-secondary); display: block; }
+.warning-toggle.open .warning-toggle-header .arrow { transform: rotate(180deg); }
+.warning-toggle-content { max-height: 0; opacity: 0; overflow: hidden; padding: 0 18px; transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1), padding 0.3s ease; color: var(--text-secondary); font-size: 0.9rem; }
+.warning-toggle.open .warning-toggle-content { max-height: 800px; opacity: 1; padding: 0 18px 20px 18px; }
+.warning-toggle-content ul { margin-top: 8px; padding-left: 20px; color: var(--text-secondary); }
+.warning-toggle-content ul li { margin-bottom: 4px; }
+.warning-toggle-content .note-link { display: block; margin-top: 8px; font-size: 0.85rem; color: var(--text-secondary); }
+.warning-toggle-content .note-link a { color: var(--accent); }
+.page-header { display: flex; align-items: center; justify-content: space-between; padding: 20px 0 12px; border-bottom: 1px solid var(--border); margin-bottom: 32px; }
+.back-link { display: inline-flex; align-items: center; gap: 8px; color: var(--text-secondary); font-size: 0.95rem; transition: color var(--transition); padding: 6px 0; }
+.back-link:hover { color: var(--accent); }
+.header-brand { display: flex; align-items: center; gap: 10px; }
+.header-brand .brand-icon { width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; }
+.header-brand .brand-icon img { width: 120%; height: 120%; object-fit: contain; margin-right: -12px; }
+.header-brand .brand-name { font-size: 1.4rem; font-weight: 700; letter-spacing: -0.03em; background: linear-gradient(135deg, #ffffff 0%, #c4b5fd 50%, #818cf8 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.pwa-container { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #000000 !important; z-index: 9999; overflow: hidden; opacity: 0; transition: opacity 0.3s ease; }
+.pwa-container.loaded { opacity: 1; }
+.pwa-container iframe { width: 100%; height: 100%; border: none; background: #000000 !important; display: block; }
+.pwa-loading { display: flex; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #000000 !important; align-items: center; justify-content: center; z-index: 10000; flex-direction: column; gap: 24px; visibility: visible; opacity: 1; transition: none; }
+.pwa-loading.visible { visibility: visible; opacity: 1; transition: visibility 0s 0s, opacity 0.4s ease; }
+.pwa-loading.hidden { opacity: 0; visibility: hidden; transition: visibility 0s 0.4s, opacity 0.4s ease; pointer-events: none; }
+.pwa-loading img { width: min(220px, 40vmin); height: min(220px, 40vmin); min-width: 0; max-width: none; max-height: none; flex: 0 0 auto; align-self: center; object-fit: contain; object-position: center; animation: pulse 1.8s ease-in-out infinite; }
+@keyframes pulse { 0%, 100% { transform: scale(1); opacity: 0.8; } 50% { transform: scale(1.08); opacity: 1; } }
+.lang-switcher { display: flex; justify-content: center; gap: 8px; margin-top: 24px; flex-wrap: wrap; }
+.lang-switcher button { background: transparent; border: 1px solid var(--border); border-radius: 20px; padding: 4px 14px; color: var(--text-secondary); font-size: 0.75rem; font-weight: 600; cursor: pointer; transition: all var(--transition); font-family: var(--font); }
+.lang-switcher button:hover { border-color: var(--accent); color: #fff; }
+.lang-switcher button.active { border-color: var(--accent); background: var(--accent); color: #fff; }
+body:not(.pwa-mode) .normal-content { display: block; }
+body:not(.pwa-mode) .pwa-container { display: none; }
+body.pwa-mode .normal-content { display: none !important; }
+body.pwa-mode .pwa-container { display: block !important; }
+html.pwa-boot, html.pwa-boot body { background: #000000 !important; }
+html.pwa-boot body { overflow: hidden; }
+.hide-input-accessory input, .hide-input-accessory textarea { -webkit-touch-callout: none !important; -webkit-user-select: text !important; }
+.hide-input-accessory input:focus, .hide-input-accessory textarea:focus { -webkit-touch-callout: none !important; }
+@media (max-width: 768px) {
+  .grid-2 { grid-template-columns: 1fr; gap: 24px; align-items: stretch; }
+  .container { padding: 0 16px; }
+  .page-header { flex-wrap: wrap; gap: 8px; }
+  .back-link { font-size: 0.85rem; }
+  .header-brand .brand-name { font-size: 1.2rem; }
+  .pwa-loading img { width: min(150px, 40vmin); height: min(150px, 40vmin); }
+}
+@media (max-width: 480px) {
+  .btn-group .btn-primary, .btn-group .btn-secondary { flex: 1 1 100%; justify-content: center; }
+  h1 { font-size: clamp(2rem, 10vw, 2.8rem); }
+  .pwa-loading img { width: min(130px, 40vmin); height: min(130px, 40vmin); }
+  .warning-toggle-header { font-size: 0.85rem; padding: 14px 16px; }
+  .warning-toggle-header .header-left svg { width: 18px; height: 18px; }
+  .warning-toggle-header .arrow svg { width: 16px; height: 16px; }
+  .warning-toggle-content { font-size: 0.85rem; }
+}
+</style>
+</head>
+<body>
+<script>
+(function () {
+  var isPWA = window.__revivoStandalone === true || window.navigator.standalone === true || window.matchMedia("(display-mode: standalone)").matches;
+  if (isPWA) { document.documentElement.classList.add("pwa-boot"); document.body.classList.add("pwa-mode"); }
+  window.__revivoStandalone = isPWA;
+})();
+</script>
+
+<div class="pwa-loading" id="pwaLoading"><img src="revivo.webp" alt="Revivo" draggable="false" /></div>
+<script>
+if (!window.__revivoStandalone) { document.getElementById("pwaLoading").classList.add("hidden"); }
+</script>
+
+<div class="pwa-container" id="pwaContainer">
+  <iframe id="pwaIframe" src="https://revivo.altervista.org/webapp_android_ios.html" allow="fullscreen" loading="eager"
+    sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"></iframe>
+</div>
+
+<div class="normal-content">
+  <div class="container" style="padding-bottom: 40px">
+    <div class="page-header">
+      <a href="index.html" class="back-link" data-i18n="back_to_home">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7" /></svg>
+        <span>Torna alla home</span>
+      </a>
+      <div class="header-brand">
+        <span class="brand-icon"><img src="revivo_transparent.webp" alt="Revivo" draggable="false" /></span>
+        <span class="brand-name">Revivo</span>
+      </div>
+      <div style="width: 120px;"></div>
+    </div>
+
+    <h1 data-i18n="download_title" style="margin-bottom: 16px; text-align: center;">Scarica Revivo</h1>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="icon">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#ffffff">
+            <path d="M18.4472,4.10555 C18.9412,4.35254 19.1414,4.95321 18.8944,5.44719 L17.7199,7.79631 C20.3074,9.6038 22,12.6042 22,16 L22,17 C22,18.1046 21.1046,19 20,19 L4,19 C2.89543,19 2,18.1046 2,17 L2,16 C2,12.6042 3.69259,9.60379 6.28014,7.79631 L5.10558,5.44719 C4.85859,4.95321 5.05881,4.35254 5.55279,4.10555 C6.04677,3.85856 6.64744,4.05878 6.89443,4.55276 L8.028,6.8199 C9.24553,6.29239 10.5886,6 12,6 C13.4114,6 14.7545,6.29239 15.972,6.81991 L17.1056,4.55276 C17.3526,4.05878 17.9532,3.85856 18.4472,4.10555 Z M7.5,12 C6.67157,12 6,12.6716 6,13.5 C6,14.3284 6.67157,15 7.5,15 C8.32843,15 9,14.3284 9,13.5 C9,12.6716 8.32843,12 7.5,12 Z M16.5,12 C15.6716,12 15,12.6716 15,13.5 C15,14.3284 15.6716,15 16.5,15 C17.3284,15 18,14.3284 18,13.5 C18,12.6716 17.3284,12 16.5,12 Z" />
+          </svg>
+        </div>
+        <h3 data-i18n="android_title">Android</h3>
+        <p data-i18n="android_desc">Puoi installare Revivo tramite il file APK.</p>
+        <div class="btn-group">
+          <a href="https://revivo.altervista.org/revivo.apk" target="_blank" class="btn-primary" style="padding: 12px 28px; font-size: 0.95rem">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" /></svg>
+            <span data-i18n="android_download_apk">Scarica APK</span>
+          </a>
+          <a href="https://github.com/marcy2011/Revivo/releases" target="_blank" class="btn-secondary" style="padding: 12px 28px; font-size: 0.95rem">
+            <svg fill="currentColor" viewBox="0 0 32 32" width="20" height="20" xmlns="http://www.w3.org/2000/svg">
+              <path d="M16 1.375c-8.282 0-14.996 6.714-14.996 14.996 0 6.585 4.245 12.18 10.148 14.195l0.106 0.031c0.75 0.141 1.025-0.322 1.025-0.721 0-0.356-0.012-1.3-0.019-2.549-4.171 0.905-5.051-2.012-5.051-2.012-0.288-0.925-0.878-1.685-1.653-2.184l-0.016-0.009c-1.358-0.93 0.105-0.911 0.105-0.911 0.987 0.139 1.814 0.718 2.289 1.53l0.008 0.015c0.554 0.995 1.6 1.657 2.801 1.657 0.576 0 1.116-0.152 1.582-0.419l-0.016 0.008c0.072-0.791 0.421-1.489 0.949-2.005l0.001-0.001c-3.33-0.375-6.831-1.665-6.831-7.41 0-0.027-0.001-0.058-0.001-0.089 0-1.521 0.587-2.905 1.547-3.938l-0.003 0.004c-0.203-0.542-0.321-1.168-0.321-1.821 0-0.777 0.166-1.516 0.465-2.182l-0.014 0.034s1.256-0.402 4.124 1.537c1.124-0.321 2.415-0.506 3.749-0.506s2.625 0.185 3.849 0.53l-0.1-0.024c2.849-1.939 4.105-1.537 4.105-1.537 0.285 0.642 0.451 1.39 0.451 2.177 0 0.642-0.11 1.258-0.313 1.83l0.012-0.038c0.953 1.032 1.538 2.416 1.538 3.937 0 0.031-0 0.061-0.001 0.091l0-0.005c0 5.761-3.505 7.029-6.842 7.398 0.632 0.647 1.022 1.532 1.022 2.509 0 0.093-0.004 0.186-0.011 0.278l0.001-0.012c0 2.007-0.019 3.619-0.019 4.106 0 0.394 0.262 0.862 1.031 0.712 6.028-2.029 10.292-7.629 10.292-14.226 0-8.272-6.706-14.977-14.977-14.977-0.006 0-0.013 0-0.019 0h0.001z" />
+            </svg>
+            <span data-i18n="android_github">GitHub</span>
+          </a>
+        </div>
+        <p style="margin-top: 12px; font-size: 0.85rem; color: var(--text-secondary)" data-i18n="android_note">* Se il download non parte, verifica che sul tuo dispositivo sia consentita l'installazione da fonti sconosciute.</p>
+      </div>
+
+      <div class="card">
+        <div class="icon">
+          <svg viewBox="-1.5 0 20 20" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+            <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+            <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+            <g id="SVGRepo_iconCarrier">
+              <title>apple [#173]</title>
+              <desc>Created with Sketch.</desc>
+              <defs></defs>
+              <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                <g id="Dribbble-Light-Preview" transform="translate(-102.000000, -7439.000000)">
+                  <g id="icons" transform="translate(56.000000, 160.000000)">
+                    <path d="M57.5708873,7282.19296 C58.2999598,7281.34797 58.7914012,7280.17098 58.6569121,7279 C57.6062792,7279.04 56.3352055,7279.67099 55.5818643,7280.51498 C54.905374,7281.26397 54.3148354,7282.46095 54.4735932,7283.60894 C55.6455696,7283.69593 56.8418148,7283.03894 57.5708873,7282.19296 M60.1989864,7289.62485 C60.2283111,7292.65181 62.9696641,7293.65879 63,7293.67179 C62.9777537,7293.74279 62.562152,7295.10677 61.5560117,7296.51675 C60.6853718,7297.73474 59.7823735,7298.94772 58.3596204,7298.97372 C56.9621472,7298.99872 56.5121648,7298.17973 54.9134635,7298.17973 C53.3157735,7298.17973 52.8162425,7298.94772 51.4935978,7298.99872 C50.1203933,7299.04772 49.0738052,7297.68074 48.197098,7296.46676 C46.4032359,7293.98379 45.0330649,7289.44985 46.8734421,7286.3899 C47.7875635,7284.87092 49.4206455,7283.90793 51.1942837,7283.88393 C52.5422083,7283.85893 53.8153044,7284.75292 54.6394294,7284.75292 C55.4635543,7284.75292 57.0106846,7283.67793 58.6366882,7283.83593 C59.3172232,7283.86293 61.2283842,7284.09893 62.4549652,7285.8199 C62.355868,7285.8789 60.1747177,7287.09489 60.1989864,7289.62485" id="apple-[#173]"></path>
+                  </g>
+                </g>
+              </g>
+            </g>
+          </svg>
+        </div>
+        <h3 data-i18n="ios_title">iOS (iPhone / iPad)</h3>
+        <p data-i18n="ios_desc">Su iOS l'app funziona come Progressive Web App (PWA). Puoi aggiungerla alla schermata Home in pochi passi.</p>
+        <div class="ios-instructions">
+          <p style="font-weight: 600; margin-bottom: 4px" data-i18n="ios_howto_title">Come aggiungere alla schermata Home:</p>
+          <ol>
+            <li data-i18n-html="ios_step1">Apri questo sito in <strong>Safari</strong> (non in altre app).</li>
+            <li data-i18n-html="ios_step2">Tocca l'icona <strong>Condividi</strong> (quadrato con freccia su) o, su iOS 26, il pulsante con i <strong>tre puntini</strong> nella barra degli indirizzi.</li>
+            <li data-i18n-html="ios_step3">Seleziona <strong>"Aggiungi alla schermata Home"</strong>.</li>
+            <li data-i18n-html="ios_step4"><strong>Su iOS 26 e successivi:</strong> assicurati che l'interruttore <strong>"Apri come webapp"</strong> sia attivo (lo è di default).</li>
+            <li data-i18n-html="ios_step5">Conferma il nome (dovrebbe essere già "Revivo") e tocca <strong>"Aggiungi"</strong>.</li>
+          </ol>
+          <div class="warning-toggle" id="warningToggle">
+            <div class="warning-toggle-header">
+              <span class="header-left">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12 7V13M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="#ffcc00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                  <circle cx="12" cy="16.5" r="1" fill="#ffcc00" />
+                </svg>
+                <span data-i18n="warning_title">Avviso</span>
+              </span>
+              <span class="arrow">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M5.70711 9.71069C5.31658 10.1012 5.31658 10.7344 5.70711 11.1249L10.5993 16.0123C11.3805 16.7927 12.6463 16.7924 13.4271 16.0117L18.3174 11.1213C18.708 10.7308 18.708 10.0976 18.3174 9.70708C17.9269 9.31655 17.2937 9.31655 16.9032 9.70708L12.7176 13.8927C12.3271 14.2833 11.6939 14.2832 11.3034 13.8927L7.12132 9.71069C6.7308 9.32016 6.09763 9.32016 5.70711 9.71069Z" fill="#98989f" />
+                </svg>
+              </span>
+            </div>
+            <div class="warning-toggle-content" data-i18n-html="ios_warning">
+              <strong>Attenzione:</strong> su versioni di iOS <strong>precedenti alla 26</strong> (in particolare iOS 17.4 e successive nell'Unione Europea), Apple ha rimosso il supporto per le PWA in modalità standalone a causa del <strong>Digital Markets Act (DMA)</strong>.<br /><br />
+              Di conseguenza, l'app potrebbe aprirsi in <strong>Safari</strong> invece che a tutto schermo. Questo comportamento è <strong>noto e non dipende da Revivo</strong>.<br /><br />
+              Per utilizzare Revivo in modalità standalone su tali versioni, si consiglia di:
+              <ul>
+                <li>Aggiornare il dispositivo a <strong>iOS 26</strong> o superiore (quando disponibile).</li>
+                <li>Utilizzare un <strong>Apple-ID con regione extra-UE</strong>.</li>
+              </ul>
+              <span class="note-link">Per maggiori dettagli, consulta la <a href="https://developer.apple.com" target="_blank">documentazione Apple</a>.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer style="border-top: 1px solid var(--border); padding: 40px 0; margin-top: 60px; color: var(--text-secondary); font-size: 0.85rem; text-align: center;">
+      <div class="container" style="max-width: 100%; padding: 0">
+        <span id="footer-text" style="display: block"></span>
+        <div class="lang-switcher">
+          <button data-lang="it" class="active">IT</button>
+          <button data-lang="en">EN</button>
+          <button data-lang="es">ES</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const toggle = document.getElementById("warningToggle");
+  if (toggle) {
+    toggle.addEventListener("click", function (e) {
+      if (e.target.tagName === "A") { return; }
+      this.classList.toggle("open");
+    });
+  }
+});
+
+document.addEventListener("contextmenu", function (e) {
+  if (e.target.closest && e.target.closest("img, video, canvas, picture")) { e.preventDefault(); }
+}, true);
+
+document.addEventListener("dragstart", function (e) {
+  if (e.target.closest && e.target.closest("img, video")) { e.preventDefault(); }
+}, true);
+
+const TRANSLATIONS = {
+  it: {
+    page_title: "Revivo · Scarica l'app",
+    back_to_home: "Torna alla home",
+    download_title: "Scarica Revivo",
+    android_title: "Android",
+    android_desc: "Puoi installare Revivo tramite il file APK.",
+    android_download_apk: "Scarica APK",
+    android_github: "GitHub",
+    android_note: "* Se il download non parte, verifica che sul tuo dispositivo sia consentita l'installazione da fonti sconosciute.",
+    ios_title: "iOS (iPhone / iPad)",
+    ios_desc: "Su iOS l'app funziona come Progressive Web App (PWA). Puoi aggiungerla alla schermata Home in pochi passi.",
+    ios_howto_title: "Come aggiungere alla schermata Home:",
+    ios_step1: 'Apri questo sito in <strong>Safari</strong> (non in altre app).',
+    ios_step2: 'Tocca l\'icona <strong>Condividi</strong> (quadrato con freccia su) o, su iOS 26, il pulsante con i <strong>tre puntini</strong> nella barra degli indirizzi.',
+    ios_step3: 'Seleziona <strong>"Aggiungi alla schermata Home"</strong>.',
+    ios_step4: '<strong>Su iOS 26 e successivi:</strong> assicurati che l\'interruttore <strong>"Apri come webapp"</strong> sia attivo (lo è di default).',
+    ios_step5: 'Conferma il nome (dovrebbe essere già "Revivo") e tocca <strong>"Aggiungi"</strong>.',
+    warning_title: "Avviso",
+    ios_warning: '<strong>Attenzione:</strong> su versioni di iOS <strong>precedenti alla 26</strong> (in particolare iOS 17.4 e successive nell\'Unione Europea), Apple ha rimosso il supporto per le PWA in modalità standalone a causa del <strong>Digital Markets Act (DMA)</strong>.<br /><br />Di conseguenza, l\'app potrebbe aprirsi in <strong>Safari</strong> invece che a tutto schermo. Questo comportamento è <strong>noto e non dipende da Revivo</strong>.<br /><br />Per utilizzare Revivo in modalità standalone su tali versioni, si consiglia di:<ul><li>Aggiornare il dispositivo a <strong>iOS 26</strong> o superiore (quando disponibile).</li><li>Utilizzare un <strong>Apple-ID con regione extra-UE</strong>.</li></ul><span class="note-link">Per maggiori dettagli, consulta la <a href="https://developer.apple.com" target="_blank">documentazione Apple</a>.</span>',
+    footer_text: "Revivo · realizzata con ❤️ per chi non vuole perdere i ricordi"
+  },
+  en: {
+    page_title: "Revivo · Download the app",
+    back_to_home: "Back to home",
+    download_title: "Download Revivo",
+    android_title: "Android",
+    android_desc: "You can install Revivo via the APK file.",
+    android_download_apk: "Download APK",
+    android_github: "GitHub",
+    android_note: "* If the download doesn't start, make sure your device allows installation from unknown sources.",
+    ios_title: "iOS (iPhone / iPad)",
+    ios_desc: "On iOS the app works as a Progressive Web App (PWA). You can add it to your Home Screen in a few steps.",
+    ios_howto_title: "How to add to Home Screen:",
+    ios_step1: 'Open this site in <strong>Safari</strong> (not in other apps).',
+    ios_step2: 'Tap the <strong>Share</strong> icon (square with arrow up) or, on iOS 26, the <strong>three-dot</strong> button in the address bar.',
+    ios_step3: 'Select <strong>"Add to Home Screen"</strong>.',
+    ios_step4: '<strong>On iOS 26 and later:</strong> make sure the <strong>"Open as web app"</strong> toggle is enabled (it is by default).',
+    ios_step5: 'Confirm the name (it should already be "Revivo") and tap <strong>"Add"</strong>.',
+    warning_title: "Warning",
+    ios_warning: '<strong>Warning:</strong> on iOS versions <strong>prior to 26</strong> (especially iOS 17.4 and later in the European Union), Apple has removed support for PWA standalone mode due to the <strong>Digital Markets Act (DMA)</strong>.<br /><br />As a result, the app may open in <strong>Safari</strong> instead of fullscreen. This behavior is <strong>known and not caused by Revivo</strong>.<br /><br />To use Revivo in standalone mode on these versions, we recommend:<ul><li>Updating your device to <strong>iOS 26</strong> or later (when available).</li><li>Using an <strong>Apple-ID with a non-EU region</strong>.</li></ul><span class="note-link">For more details, check <a href="https://developer.apple.com" target="_blank">Apple documentation</a>.</span>',
+    footer_text: "Revivo · made with ❤️ for those who don't want to lose their memories"
+  },
+  es: {
+    page_title: "Revivo · Descarga la app",
+    back_to_home: "Volver al inicio",
+    download_title: "Descarga Revivo",
+    android_title: "Android",
+    android_desc: "Puedes instalar Revivo mediante el archivo APK.",
+    android_download_apk: "Descargar APK",
+    android_github: "GitHub",
+    android_note: "* Si la descarga no comienza, verifica que tu dispositivo permita la instalación desde fuentes desconocidas.",
+    ios_title: "iOS (iPhone / iPad)",
+    ios_desc: "En iOS la app funciona como Progressive Web App (PWA). Puedes añadirla a la pantalla de inicio en pocos pasos.",
+    ios_howto_title: "Cómo añadir a la pantalla de inicio:",
+    ios_step1: 'Abre este sitio en <strong>Safari</strong> (no en otras apps).',
+    ios_step2: 'Toca el icono <strong>Compartir</strong> (cuadrado con flecha hacia arriba) o, en iOS 26, el botón de los <strong>tres puntos</strong> en la barra de direcciones.',
+    ios_step3: 'Selecciona <strong>"Añadir a la pantalla de inicio"</strong>.',
+    ios_step4: '<strong>En iOS 26 y posteriores:</strong> asegúrate de que el interruptor <strong>"Abrir como webapp"</strong> esté activado (lo está por defecto).',
+    ios_step5: 'Confirma el nombre (ya debería ser "Revivo") y toca <strong>"Añadir"</strong>.',
+    warning_title: "Aviso",
+    ios_warning: '<strong>Atención:</strong> en versiones de iOS <strong>anteriores a la 26</strong> (en particular iOS 17.4 y posteriores en la Unión Europea), Apple ha eliminado el soporte para PWA en modo standalone debido al <strong>Digital Markets Act (DMA)</strong>.<br /><br />Como resultado, la app podría abrirse en <strong>Safari</strong> en lugar de a pantalla completa. Este comportamiento es <strong>conocido y no depende de Revivo</strong>.<br /><br />Para usar Revivo en modo standalone en estas versiones, se recomienda:<ul><li>Actualizar el dispositivo a <strong>iOS 26</strong> o superior (cuando esté disponible).</li><li>Usar un <strong>Apple-ID con región extra-UE</strong>.</li></ul><span class="note-link">Para más detalles, consulta la <a href="https://developer.apple.com" target="_blank">documentación de Apple</a>.</span>',
+    footer_text: "Revivo · hecho con ❤️ para quienes no quieren perder sus recuerdos"
+  }
+};
+
+let currentLang = "en";
+const LANG_STORAGE_KEY = "revivo_lang";
+
+function detectLanguage() {
+  const preferred = navigator.languages || [navigator.language || "en"];
+  for (const lang of preferred) {
+    const code = (lang || "").substring(0, 2).toLowerCase();
+    if (code === "it") return "it";
+    if (code === "es") return "es";
+    if (code === "en") return "en";
+  }
+  return "en";
+}
+
+function getInitialLanguage() {
+  try {
+    const saved = localStorage.getItem(LANG_STORAGE_KEY);
+    if (saved && TRANSLATIONS[saved]) { return saved; }
+  } catch (e) { }
+  return detectLanguage();
+}
+
+function setLanguage(lang, save = true) {
+  if (!TRANSLATIONS[lang]) { lang = "en"; }
+  currentLang = lang;
+  const t = TRANSLATIONS[lang];
+  if (save) { try { localStorage.setItem(LANG_STORAGE_KEY, lang); } catch (e) { } }
+  document.documentElement.lang = lang;
+  document.title = t.page_title;
+  const titleEl = document.getElementById("page-title");
+  if (titleEl) { titleEl.textContent = t.page_title; }
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    const key = el.getAttribute("data-i18n");
+    if (t[key] !== undefined) { el.textContent = t[key]; }
+  });
+  document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+    const key = el.getAttribute("data-i18n-html");
+    if (t[key] !== undefined) { el.innerHTML = t[key]; }
+  });
+  const year = new Date().getFullYear();
+  const footerEl = document.getElementById("footer-text");
+  if (footerEl) { footerEl.innerHTML = year + " · " + t.footer_text.replace(/\n/g, "<br>"); }
+  document.querySelectorAll(".lang-switcher button").forEach((btn) => {
+    btn.classList.toggle("active", btn.getAttribute("data-lang") === lang);
+  });
+  window._t = (key) => t[key] || key;
+}
+
+function isPWA() {
+  return window.__revivoStandalone === true || window.navigator.standalone === true || window.matchMedia("(display-mode: standalone)").matches;
+}
+
+function hideInputAccessoryInIframe() {
+  const iframe = document.getElementById("pwaIframe");
+  if (!iframe) return;
+  try {
+    const doc = iframe.contentDocument;
+    if (doc && doc.head && !doc.getElementById("revivo-nocallout")) {
+      const s = doc.createElement("style");
+      s.id = "revivo-nocallout";
+      s.textContent =
+        "img,video,canvas,picture,a{-webkit-touch-callout:none!important;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}" +
+        "input,textarea,[contenteditable]{-webkit-user-select:text!important;user-select:text!important}";
+      doc.head.appendChild(s);
+      doc.addEventListener("contextmenu", function (e) {
+        if (e.target.closest && e.target.closest("img, video, canvas, picture")) { e.preventDefault(); }
+      }, true);
+      doc.addEventListener("dragstart", function (e) {
+        if (e.target.closest && e.target.closest("img, video")) { e.preventDefault(); }
+      }, true);
+    }
+  } catch (e) { }
+  try {
+    iframe.contentWindow.postMessage({
+      type: "HIDE_INPUT_ACCESSORY",
+      css: "input,textarea{-webkit-touch-callout:none !important;-webkit-user-select:text !important;}input:focus,textarea:focus{-webkit-touch-callout:none !important;}"
+    }, "*");
+  } catch (e) {
+    setTimeout(() => {
+      try { iframe.contentWindow.postMessage({ type: "HIDE_INPUT_ACCESSORY" }, "*"); } catch (e2) { }
+    }, 1000);
+  }
+}
+
+function handlePwaMode() {
+  const loading = document.getElementById("pwaLoading");
+  const container = document.getElementById("pwaContainer");
+  if (!isPWA()) {
+    if (loading) { loading.classList.remove("visible"); }
+    return;
+  }
+  if (loading) { loading.classList.remove("hidden"); loading.classList.add("visible"); }
+  const iframe = document.getElementById("pwaIframe");
+  let iframeLoaded = false;
+  let loadingHidden = false;
+  const hideLoading = () => {
+    if (loadingHidden) return;
+    loadingHidden = true;
+    if (loading) { loading.classList.remove("visible"); loading.classList.add("hidden"); }
+    if (container) { container.classList.add("loaded"); }
+    try { if (iframe && iframe.contentWindow && iframe.contentWindow.__revivoSyncStatusBar) { iframe.contentWindow.__revivoSyncStatusBar(); } } catch (e) { }
+  };
+  let minTimeReached = false;
+  setTimeout(() => {
+    minTimeReached = true;
+    if (iframeLoaded) { hideLoading(); }
+  }, 1000);
+  if (iframe) {
+    iframe.addEventListener("load", function () {
+      iframeLoaded = true;
+      if (minTimeReached) { hideLoading(); }
+    });
+  }
+  document.body.style.padding = "0";
+  document.body.style.margin = "0";
+  document.documentElement.style.height = "100%";
+  document.body.style.height = "100%";
+  setTimeout(hideInputAccessoryInIframe, 1500);
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+  setLanguage(getInitialLanguage(), false);
+  document.querySelectorAll(".lang-switcher button").forEach((btn) => {
+    btn.addEventListener("click", function () { setLanguage(this.getAttribute("data-lang"), true); });
+  });
+  handlePwaMode();
+  const iframe = document.getElementById("pwaIframe");
+  if (iframe) {
+    iframe.addEventListener("load", function () { hideInputAccessoryInIframe(); });
+    setTimeout(hideInputAccessoryInIframe, 1000);
+  }
+});
+
+setTimeout(hideInputAccessoryInIframe, 5000);
+</script>
+</body>
+</html>
