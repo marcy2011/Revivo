@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+<link rel="icon" type="image/x-icon" href="revivo.webp" />
+<title id="page-title">Revivo · Recupera le tue chat WhatsApp</title>
+<style>
+*:focus{outline:none}
+*{-webkit-tap-highlight-color:transparent;margin:0;padding:0;box-sizing:border-box}
+body,p,h1,h2,h3,a,span{color:#fff;text-decoration:none}
+:root{--bg:#0a0a0c;--surface:#1c1c1e;--surface-light:#2c2c2e;--accent:#818cf8;--accent-light:#a78bfa;--accent-dark:#6366f1;--accent-glow:rgba(129,140,248,.35);--text:#f5f5f7;--text-secondary:#98989f;--border:rgba(255,255,255,.08);--radius:20px;--radius-sm:12px;--font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--transition:.25s cubic-bezier(.4,0,.2,1)}
+body{background:var(--bg);color:var(--text);font-family:var(--font);-webkit-font-smoothing:antialiased;line-height:1.5;overflow-x:hidden}
+::selection{background:var(--accent);color:#fff}
+a{color:var(--accent)}
+.container{max-width:1100px;margin:0 auto;padding:0 24px}
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--surface-light);border-radius:10px}
+h1,h2,h3{font-weight:700;letter-spacing:-.02em}
+h1{font-size:clamp(2.4rem,8vw,4.2rem);line-height:1.1}
+h2{font-size:clamp(1.8rem,4vw,2.8rem);margin-bottom:.5rem}
+.subtitle{font-size:clamp(1rem,1.4vw,1.25rem);color:var(--text-secondary);max-width:600px}
+.btn-primary,.btn-secondary{display:inline-flex;align-items:center;gap:10px;border-radius:100px;font-weight:600;font-size:1.05rem;cursor:pointer;transition:all var(--transition)}
+.btn-primary{padding:14px 34px;background:var(--accent);border:none;color:#fff;box-shadow:0 8px 30px var(--accent-glow)}
+.btn-primary:hover{transform:scale(1.02);box-shadow:0 12px 40px var(--accent-glow)}
+.btn-primary:active{transform:scale(.97)}
+.btn-secondary{padding:14px 32px;background:var(--surface);border:1px solid var(--border);color:var(--text)}
+.btn-secondary:hover{background:var(--surface-light)}
+.hero{padding:60px 0 80px;text-align:center;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;top:-20%;left:50%;width:800px;height:800px;background:radial-gradient(circle,rgba(129,140,248,.1) 0%,transparent 70%);transform:translateX(-50%);pointer-events:none}
+.hero .container{position:relative;z-index:2}
+.brand{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:24px;margin-right:20px}
+.brand-icon{width:55px;height:55px;display:flex;align-items:center;justify-content:center}
+.brand-icon img{width:120%;height:120%;margin-right:-20px;object-fit:contain}
+.brand-name{font-size:2rem;font-weight:700;letter-spacing:-.03em;background:linear-gradient(135deg,#fff 0%,#c4b5fd 50%,#818cf8 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1{max-width:900px;margin:0 auto 16px}
+.hero .subtitle{margin:0 auto 40px}
+.hero-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
+.hero-mockup{margin-top:60px;display:flex;justify-content:center;align-items:flex-end;gap:40px;pointer-events:none}
+.mockup-phone,.mockup-tablet{display:block;width:fit-content;max-width:100%;line-height:0;background:var(--surface);border:1px solid var(--border);box-shadow:0 30px 80px rgba(0,0,0,.8);animation:float 6s ease-in-out infinite}
+.mockup-phone{padding:12px;border-radius:40px}
+.mockup-tablet{padding:14px;border-radius:32px}
+.mockup-phone img,.mockup-tablet img{display:block;width:auto;max-width:none;height:625px}
+.mockup-phone img{border-radius:28px}
+.mockup-tablet img{border-radius:20px}
+section{padding:80px 0;border-top:1px solid var(--border)}
+.section-label{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--accent);text-transform:uppercase;font-size:.8rem;letter-spacing:.04em;margin-bottom:12px}
+.section-label::before{content:"";width:24px;height:2px;background:var(--accent);border-radius:4px}
+.grid-3{display:flex;flex-wrap:wrap;justify-content:center;gap:30px;margin-top:24px}
+.grid-3 .card{flex:1 1 calc(33.333% - 30px);min-width:260px}
+.card{background:var(--surface);border-radius:var(--radius);padding:32px 28px;border:1px solid var(--border);transition:all var(--transition);text-align:left}
+.card:hover{border-color:rgba(255,255,255,.12);transform:translateY(-4px);box-shadow:0 16px 48px rgba(0,0,0,.4)}
+.card .icon{width:48px;height:48px;border-radius:var(--radius-sm);background:rgba(129,140,248,.1);display:flex;align-items:center;justify-content:center;margin-bottom:18px;color:var(--accent)}
+.card .icon svg{width:24px;height:24px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.card h3{font-size:1.2rem;margin-bottom:8px}
+.card p{color:var(--text-secondary);font-size:.95rem}
+.ai-section{background:radial-gradient(ellipse at 30% 40%,rgba(129,140,248,.1),transparent 65%)}
+.ai-note{margin:28px auto 0;max-width:620px;text-align:center;color:var(--text-secondary);font-size:.9rem}
+.wrapped{background:radial-gradient(ellipse at 70% 50%,rgba(167,139,250,.14),transparent 65%)}
+.wrapped-points{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:36px}
+.wrapped-points li{padding-top:16px;border-top:2px solid var(--accent);color:var(--text-secondary);font-size:1.05rem}
+.steps{display:flex;flex-direction:column;gap:24px;margin-top:20px}
+.step{display:flex;align-items:flex-start;gap:20px;background:var(--surface);border-radius:var(--radius-sm);padding:20px 24px;border:1px solid var(--border)}
+.step .num{width:40px;height:40px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.step .content h4{font-size:1.05rem;margin-bottom:4px}
+.step .content p{color:var(--text-secondary);font-size:.95rem}
+.cta-section{text-align:center;background:radial-gradient(ellipse at center,rgba(129,140,248,.06) 0%,transparent 70%);border-top:none;padding:100px 0}
+.cta-section h2{margin-bottom:12px}
+.cta-section .subtitle{margin:0 auto 40px}
+footer{border-top:1px solid var(--border);padding:40px 0;color:var(--text-secondary);font-size:.85rem;text-align:center}
+footer .container{display:flex;flex-direction:column;gap:12px}
+.footer-actions{display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap}
+.btn-kofi{display:inline-flex;align-items:center;gap:10px;padding:12px 24px;border-radius:100px;background:#ff5e5b;color:#fff;font-weight:600;font-size:.95rem;transition:all var(--transition);box-shadow:0 4px 15px rgba(255,94,91,.3);border:none}
+.btn-kofi:hover{transform:scale(1.02);box-shadow:0 8px 25px rgba(255,94,91,.4)}
+.lang-switcher{display:flex;justify-content:center;gap:8px;margin-top:8px;flex-wrap:wrap}
+.lang-switcher button{background:transparent;border:1px solid var(--border);border-radius:20px;padding:4px 14px;color:var(--text-secondary);font-size:.75rem;font-weight:600;cursor:pointer;transition:all var(--transition);font-family:var(--font)}
+.lang-switcher button:hover{border-color:var(--accent);color:#fff}
+.lang-switcher button.active{border-color:var(--accent);background:var(--accent);color:#fff}
+@media (max-width:999px){.mockup-tablet{display:none}}
+@media (max-width:768px){
+.grid-3{gap:24px}
+.wrapped-points{grid-template-columns:1fr;gap:24px}
+.hero{padding:40px 0 60px}
+section{padding:60px 0}
+.step{flex-direction:column;align-items:flex-start}
+.mockup-phone img{height:456px}
+.brand-name{font-size:1.6rem}
+.brand-icon{width:38px;height:38px}
+}
+@keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-10px)}100%{transform:translateY(0)}}
+.fade-up{opacity:0;transform:translateY(30px);animation:fadeUp .8s ease forwards}
+@keyframes fadeUp{to{opacity:1;transform:translateY(0)}}
+.delay-1{animation-delay:.1s}.delay-2{animation-delay:.2s}.delay-3{animation-delay:.3s}
+</style>
+</head>
+<body>
+<main>
+<section class="hero">
+<div class="container">
+<div class="brand">
+<span class="brand-icon"><img src="revivo_transparent.webp" alt="Revivo" /></span>
+<span class="brand-name" data-i18n="brand_name">Revivo</span>
+</div>
+<h1 data-i18n-html="hero_title">Rivivi le tue conversazioni<br />anche dopo averle perse</h1>
+<p class="subtitle" data-i18n="hero_subtitle">Importa il file di export di WhatsApp e ritrova tutta la cronologia, foto e messaggi. Pensato per chi ha perso le chat e vuole riaverle.</p>
+<div class="hero-actions">
+<a href="#download" class="btn-primary">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" /></svg>
+<span data-i18n="btn_download_app">Scarica l'app</span>
+</a>
+<a href="#how" class="btn-secondary">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><line x1="12" y1="12" x2="12" y2="8" /><line x1="12" y1="16" x2="12.01" y2="16" /></svg>
+<span data-i18n="btn_learn_more">Scopri di più</span>
+</a>
+</div>
+<div class="hero-mockup">
+<div class="mockup-phone"><img src="iphone.png" alt="Revivo su iPhone" /></div>
+<div class="mockup-tablet"><img src="ipad.png" alt="Revivo su iPad" /></div>
+</div>
+</div>
+</section>
+
+<section id="features">
+<div class="container">
+<div class="section-label" data-i18n="features_label">Funzionalità</div>
+<h2 data-i18n="features_title">Tutto ciò che serve per recuperare le tue chat</h2>
+<p class="subtitle" style="margin-top:4px" data-i18n="features_subtitle">Revivo trasforma il file di export WhatsApp in una chat completa, con messaggi, media e preferiti.</p>
+<div class="grid-3">
+<div class="card fade-up delay-1">
+<div class="icon"><svg viewBox="0 0 24 24"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z" /><polyline points="13 2 13 9 20 9" /><path d="M16 13l-4 4-4-4" /><line x1="12" y1="17" x2="12" y2="11" /></svg></div>
+<h3 data-i18n="feature_import_title">Importa da file</h3>
+<p data-i18n="feature_import_desc">Carica il file .txt o .zip che ricevi da WhatsApp (Esporta chat) e l'app lo legge automaticamente.</p>
+</div>
+<div class="card fade-up delay-2">
+<div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></svg></div>
+<h3 data-i18n="feature_recovery_title">Recupero completo</h3>
+<p data-i18n="feature_recovery_desc">Ritrova tutti i messaggi, le date, i mittenti e i media (immagini, video, audio) allegati.</p>
+</div>
+<div class="card fade-up delay-3">
+<div class="icon"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg></div>
+<h3 data-i18n="feature_favorites_title">Preferiti e organizzazione</h3>
+<p data-i18n="feature_favorites_desc">Segna i messaggi importanti come preferiti, fissa le chat in alto e cerca rapidamente.</p>
+</div>
+<div class="card fade-up delay-1">
+<div class="icon"><svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" fill="currentColor" stroke="none"><path d="M18.33 3.57s.27-.8-.31-1.36c-.53-.52-1.22-.24-1.22-.24-.61.3-5.76 3.47-7.67 5.57-.86.96-2.06 3.79-1.09 4.82.92.98 3.96-.17 4.79-1 2.06-2.06 5.21-7.17 5.5-7.79zM1.4 17.65c2.37-1.56 1.46-3.41 3.23-4.64.93-.65 2.22-.62 3.08.29.63.67.8 2.57-.16 3.46-1.57 1.45-4 1.55-6.15.89z"></path></svg></div>
+<h3 data-i18n="feature_themes_title">Temi personalizzabili</h3>
+<p data-i18n="feature_themes_desc">Scegli lo sfondo e il colore delle bolle per ogni chat. L'app si adatta al tema scuro o chiaro.</p>
+</div>
+<div class="card fade-up delay-2">
+<div class="icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" /><line x1="11" y1="8" x2="11" y2="14" /><line x1="8" y1="11" x2="14" y2="11" /></svg></div>
+<h3 data-i18n="feature_search_title">Ricerca avanzata</h3>
+<p data-i18n="feature_search_desc">Cerca messaggi per parola, filtrali per data e visualizza i preferiti in una sezione dedicata.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="ai" class="ai-section">
+<div class="container">
+<div class="section-label" data-i18n="ai_label">AI</div>
+<h2 data-i18n="ai_title">Le tue chat, ora con un'AI al tuo fianco</h2>
+<p class="subtitle" style="margin-top:4px" data-i18n="ai_subtitle">Trascrivi i vocali e ritrova qualsiasi cosa chiedendolo direttamente all'AI, senza scorrere migliaia di messaggi.</p>
+<div class="grid-3">
+<div class="card fade-up delay-1">
+<div class="icon"><svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" /><path d="M19 10v2a7 7 0 0 1-14 0v-2" /><line x1="12" y1="19" x2="12" y2="23" /><line x1="8" y1="23" x2="16" y2="23" /></svg></div>
+<h3 data-i18n="ai_transcribe_title">Trascrizione dei vocali</h3>
+<p data-i18n="ai_transcribe_desc">Trasforma i messaggi vocali in testo con un tocco, così puoi leggerli anche quando non puoi ascoltarli.</p>
+</div>
+<div class="card fade-up delay-2">
+<div class="icon"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg></div>
+<h3 data-i18n="ai_search_title">Chiedi all'AI</h3>
+<p data-i18n="ai_search_desc">Scrivi all'AI una domanda in linguaggio naturale e ritrova al volo messaggi, date e dettagli all'interno delle tue chat.</p>
+</div>
+<div class="card fade-up delay-3">
+<div class="icon"><svg viewBox="0 0 24 24"><path d="M3 12h2" /><path d="M7 8v8" /><path d="M11 5v14" /><path d="M15 9v6" /><path d="M19 11v2" /></svg></div>
+<h3 data-i18n="ai_voice_title">Cerca anche nei vocali</h3>
+<p data-i18n="ai_voice_desc">L'AI trova anche ciò che è stato detto nei vocali, purché tu li abbia ascoltati: una volta ascoltati, diventano ricercabili.</p>
+</div>
+</div>
+<p class="ai-note" data-i18n="ai_note">Le funzioni AI sono pensate per aiutarti a ritrovare i ricordi: la ricerca nei vocali funziona solo su quelli che hai ascoltato.</p>
+</div>
+</section>
+
+<section id="wrapped" class="wrapped">
+<div class="container">
+<div class="section-label" data-i18n="wrapped_label">WhatsApp Wrapped</div>
+<h2 data-i18n="wrapped_title">Il tuo anno in chat, in un colpo d'occhio</h2>
+<p class="subtitle" data-i18n="wrapped_subtitle">Scopri come scrivi davvero: Revivo analizza le tue conversazioni e le trasforma in statistiche da condividere.</p>
+<ul class="wrapped-points">
+<li data-i18n="wrapped_p1">Quanti messaggi hai scambiato e con chi</li>
+<li data-i18n="wrapped_p2">Le parole e le emoji che usi di più</li>
+<li data-i18n="wrapped_p3">Gli orari in cui chatti di più</li>
+</ul>
+</div>
+</section>
+
+<section id="how">
+<div class="container">
+<div class="section-label" data-i18n="how_label">Come funziona</div>
+<h2 data-i18n="how_title">Recupera le tue chat in 3 passi</h2>
+<p class="subtitle" style="margin-top:4px" data-i18n="how_subtitle">Segui questa guida per riportare in vita le tue conversazioni WhatsApp.</p>
+<div class="steps">
+<div class="step"><div class="num">1</div><div class="content"><h4 data-i18n="step1_title">Esporta la chat da WhatsApp</h4><p data-i18n-html="step1_desc">Apri la chat che vuoi salvare, tocca <strong>Altro</strong> &gt; <strong>Esporta chat</strong> e scegli se includere i media. WhatsApp creerà un file <code>.txt</code> o <code>.zip</code>.</p></div></div>
+<div class="step"><div class="num">2</div><div class="content"><h4 data-i18n="step2_title">Ricevi il file da un amico / familiare</h4><p data-i18n="step2_desc">Se hai perso la chat, chiedi a qualcuno che è ancora nel gruppo di esportarla e di inviartela (via email, AirDrop, WhatsApp stesso, ecc.). Revivo funziona con qualsiasi file di export.</p></div></div>
+<div class="step"><div class="num">3</div><div class="content"><h4 data-i18n="step3_title">Importa e ritrova tutto</h4><p data-i18n-html="step3_desc">Apri Revivo, clicca su <strong>“Nuova chat”</strong>, seleziona il file e conferma. L'app ricostruirà la conversazione con messaggi, orari, media e preferiti. Ora la chat è di nuovo tua!</p></div></div>
+</div>
+</div>
+</section>
+
+<section class="cta-section" id="download">
+<div class="container">
+<h2 data-i18n="cta_title">Pronto a rivivere le tue chat?</h2>
+<p class="subtitle" data-i18n="cta_subtitle">Scarica Revivo gratuitamente e ritrova tutte le tue conversazioni WhatsApp.</p>
+<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:16px">
+<a href="https://revivo.altervista.org/download" class="btn-primary">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" /></svg>
+<span data-i18n="cta_button">Scarica ora</span>
+</a>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="container">
+<div class="footer-actions">
+<a href="https://github.com/marcy2011" target="_blank" class="btn-secondary" style="padding:12px 24px;font-size:.95rem">
+<svg width="20" height="20" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><g transform="translate(-140,-7559)" fill="#ffffff"><g transform="translate(56,160)"><path d="M94,7399 C99.523,7399 104,7403.59 104,7409.253 C104,7413.782 101.138,7417.624 97.167,7418.981 C96.66,7419.082 96.48,7418.762 96.48,7418.489 C96.48,7418.151 96.492,7417.047 96.492,7415.675 C96.492,7414.719 96.172,7414.095 95.813,7413.777 C98.04,7413.523 100.38,7412.656 100.38,7408.718 C100.38,7407.598 99.992,7406.684 99.35,7405.966 C99.454,7405.707 99.797,7404.664 99.252,7403.252 C99.252,7403.252 98.414,7402.977 96.505,7404.303 C95.706,7404.076 94.85,7403.962 94,7403.958 C93.15,7403.962 92.295,7404.076 91.497,7404.303 C89.586,7402.977 88.746,7403.252 88.746,7403.252 C88.203,7404.664 88.546,7405.707 88.649,7405.966 C88.01,7406.684 87.619,7407.598 87.619,7408.718 C87.619,7412.646 89.954,7413.526 92.175,7413.785 C91.889,7414.041 91.63,7414.493 91.54,7415.156 C90.97,7415.418 89.522,7415.871 88.63,7414.304 C88.63,7414.304 88.101,7413.319 87.097,7413.247 C87.097,7413.247 86.122,7413.234 87.029,7413.87 C87.029,7413.87 87.684,7414.185 88.139,7415.37 C88.139,7415.37 88.726,7417.2 91.508,7416.58 C91.513,7417.437 91.522,7418.245 91.522,7418.489 C91.522,7418.76 91.338,7419.077 90.839,7418.982 C86.865,7417.627 84,7413.783 84,7409.253 C84,7403.59 88.478,7399 94,7399" /></g></g></svg>
+<span data-i18n="github">GitHub</span>
+</a>
+<a href="https://ko-fi.com/marcymir" target="_blank" class="btn-kofi">
+<svg width="20" height="20" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" fill="#ffffff"><path d="M31.844 11.932c-1.032-5.448-6.48-6.125-6.48-6.125h-24.4c-0.808 0-0.907 1.063-0.907 1.063s-0.109 9.767-0.027 15.767c0.22 3.228 3.448 3.561 3.448 3.561s11.021-0.031 15.953-0.067c3.251-0.568 3.579-3.423 3.541-4.98 5.808 0.323 9.896-3.776 8.871-9.219zM17.093 16.615c-1.661 1.932-5.348 5.297-5.348 5.297s-0.161 0.161-0.417 0.031c-0.099-0.073-0.14-0.12-0.14-0.12-0.595-0.588-4.491-4.063-5.381-5.271-0.943-1.287-1.385-3.599-0.119-4.948 1.265-1.344 4.005-1.448 5.817 0.541 0 0 2.083-2.375 4.625-1.281 2.536 1.095 2.443 4.016 0.963 5.751zM25.323 17.251c-1.24 0.156-2.244 0.036-2.244 0.036v-7.573h2.359c0 0 2.631 0.735 2.631 3.516 0 2.552-1.313 3.557-2.745 4.021z" /></svg>
+<span data-i18n="support">Sostienimi su Ko-Fi</span>
+</a>
+</div>
+<span id="footer-text" style="margin-top:12px;display:block"></span>
+<div class="lang-switcher">
+<button data-lang="it" class="active">IT</button>
+<button data-lang="en">EN</button>
+<button data-lang="es">ES</button>
+</div>
+</div>
+</footer>
+
+<script>
+const TRANSLATIONS = {
+it: {
+page_title: "Revivo · Recupera le tue chat WhatsApp",
+brand_name: "Revivo",
+hero_title: "Rivivi le tue conversazioni<br />anche dopo averle perse",
+hero_subtitle: "Importa il file di export di WhatsApp e ritrova tutta la cronologia, foto e messaggi. Pensato per chi ha perso le chat e vuole riaverle.",
+btn_download_app: "Scarica l'app",
+btn_learn_more: "Scopri di più",
+features_label: "Funzionalità",
+features_title: "Tutto ciò che serve per recuperare le tue chat",
+features_subtitle: "Revivo trasforma il file di export WhatsApp in una chat completa, con messaggi, media e preferiti.",
+feature_import_title: "Importa da file",
+feature_import_desc: "Carica il file .txt o .zip che ricevi da WhatsApp (Esporta chat) e l'app lo legge automaticamente.",
+feature_recovery_title: "Recupero completo",
+feature_recovery_desc: "Ritrova tutti i messaggi, le date, i mittenti e i media (immagini, video, audio) allegati.",
+feature_favorites_title: "Preferiti e organizzazione",
+feature_favorites_desc: "Segna i messaggi importanti come preferiti, fissa le chat in alto e cerca rapidamente.",
+feature_themes_title: "Temi personalizzabili",
+feature_themes_desc: "Scegli lo sfondo e il colore delle bolle per ogni chat. L'app si adatta al tema scuro o chiaro.",
+feature_search_title: "Ricerca avanzata",
+feature_search_desc: "Cerca messaggi per parola, filtrali per data e visualizza i preferiti in una sezione dedicata.",
+ai_label: "AI",
+ai_title: "Le tue chat, ora con un'AI al tuo fianco",
+ai_subtitle: "Trascrivi i vocali e ritrova qualsiasi cosa chiedendolo direttamente all'AI, senza scorrere migliaia di messaggi.",
+ai_transcribe_title: "Trascrizione dei vocali",
+ai_transcribe_desc: "Trasforma i messaggi vocali in testo con un tocco, così puoi leggerli anche quando non puoi ascoltarli.",
+ai_search_title: "Chiedi all'AI",
+ai_search_desc: "Scrivi all'AI una domanda in linguaggio naturale e ritrova al volo messaggi, date e dettagli all'interno delle tue chat.",
+ai_voice_title: "Cerca anche nei vocali",
+ai_voice_desc: "L'AI trova anche ciò che è stato detto nei vocali, purché tu li abbia ascoltati: una volta ascoltati, diventano ricercabili.",
+ai_note: "Le funzioni AI sono pensate per aiutarti a ritrovare i ricordi: la ricerca nei vocali funziona solo su quelli che hai ascoltato.",
+wrapped_label: "WhatsApp Wrapped",
+wrapped_title: "Il tuo anno in chat, in un colpo d'occhio",
+wrapped_subtitle: "Scopri come scrivi davvero: Revivo analizza le tue conversazioni e le trasforma in statistiche da condividere.",
+wrapped_p1: "Quanti messaggi hai scambiato e con chi",
+wrapped_p2: "Le parole e le emoji che usi di più",
+wrapped_p3: "Gli orari in cui chatti di più",
+how_label: "Come funziona",
+how_title: "Recupera le tue chat in 3 passi",
+how_subtitle: "Segui questa guida per riportare in vita le tue conversazioni WhatsApp.",
+step1_title: "Esporta la chat da WhatsApp",
+step1_desc: 'Apri la chat che vuoi salvare, tocca <strong>Altro</strong> &gt; <strong>Esporta chat</strong> e scegli se includere i media. WhatsApp creerà un file <code>.txt</code> o <code>.zip</code>.',
+step2_title: "Ricevi il file da un amico / familiare",
+step2_desc: "Se hai perso la chat, chiedi a qualcuno che è ancora nel gruppo di esportarla e di inviartela (via email, AirDrop, WhatsApp stesso, ecc.). Revivo funziona con qualsiasi file di export.",
+step3_title: "Importa e ritrova tutto",
+step3_desc: 'Apri Revivo, clicca su <strong>“Nuova chat”</strong>, seleziona il file e conferma. L\'app ricostruirà la conversazione con messaggi, orari, media e preferiti. Ora la chat è di nuovo tua!',
+cta_title: "Pronto a rivivere le tue chat?",
+cta_subtitle: "Scarica Revivo gratuitamente e ritrova tutte le tue conversazioni WhatsApp.",
+cta_button: "Scarica ora",
+footer_text: "Revivo · realizzata con ❤️ per chi non vuole perdere i ricordi",
+github: "GitHub",
+support: "Sostienimi su Ko-Fi",
+},
+en: {
+page_title: "Revivo · Recover your WhatsApp chats",
+brand_name: "Revivo",
+hero_title: "Relive your conversations<br />even after losing them",
+hero_subtitle: "Import your WhatsApp export file and recover all history, photos and messages. Made for those who lost their chats and want them back.",
+btn_download_app: "Download the app",
+btn_learn_more: "Learn more",
+features_label: "Features",
+features_title: "Everything you need to recover your chats",
+features_subtitle: "Revivo turns your WhatsApp export file into a complete chat with messages, media and favorites.",
+feature_import_title: "Import from file",
+feature_import_desc: "Upload the .txt or .zip file you get from WhatsApp (Export chat) and the app reads it automatically.",
+feature_recovery_title: "Full recovery",
+feature_recovery_desc: "Recover all messages, dates, senders and attached media (images, videos, audio).",
+feature_favorites_title: "Favorites & organization",
+feature_favorites_desc: "Mark important messages as favorites, pin chats to the top and search quickly.",
+feature_themes_title: "Customizable themes",
+feature_themes_desc: "Choose background and bubble colors for each chat. The app adapts to dark or light theme.",
+feature_search_title: "Advanced search",
+feature_search_desc: "Search messages by keyword, filter by date and view favorites in a dedicated section.",
+ai_label: "AI",
+ai_title: "Your chats, now with an AI by your side",
+ai_subtitle: "Transcribe voice messages and find anything by simply asking the AI, without scrolling through thousands of messages.",
+ai_transcribe_title: "Voice message transcription",
+ai_transcribe_desc: "Turn voice messages into text with a tap, so you can read them even when you can't listen.",
+ai_search_title: "Ask the AI",
+ai_search_desc: "Write a question to the AI in natural language and instantly find messages, dates and details inside your chats.",
+ai_voice_title: "Search voice messages too",
+ai_voice_desc: "The AI can also find what was said in voice messages, as long as you have listened to them: once played, they become searchable.",
+ai_note: "AI features are designed to help you find your memories: voice message search only works on the ones you have listened to.",
+wrapped_label: "WhatsApp Wrapped",
+wrapped_title: "Your year in chat, at a glance",
+wrapped_subtitle: "Discover how you really write: Revivo analyzes your conversations and turns them into shareable stats.",
+wrapped_p1: "How many messages you exchanged, and with whom",
+wrapped_p2: "The words and emojis you use the most",
+wrapped_p3: "The times of day you chat the most",
+how_label: "How it works",
+how_title: "Recover your chats in 3 steps",
+how_subtitle: "Follow this guide to bring your WhatsApp conversations back to life.",
+step1_title: "Export the chat from WhatsApp",
+step1_desc: 'Open the chat you want to save, tap <strong>More</strong> &gt; <strong>Export chat</strong> and choose whether to include media. WhatsApp will create a <code>.txt</code> or <code>.zip</code> file.',
+step2_title: "Get the file from a friend / family member",
+step2_desc: "If you lost the chat, ask someone who is still in the group to export it and send it to you (via email, AirDrop, WhatsApp itself, etc.). Revivo works with any export file.",
+step3_title: "Import and recover everything",
+step3_desc: 'Open Revivo, click on <strong>"New chat"</strong>, select the file and confirm. The app will rebuild the conversation with messages, timestamps, media and favorites. Now the chat is yours again!',
+cta_title: "Ready to relive your chats?",
+cta_subtitle: "Download Revivo for free and recover all your WhatsApp conversations.",
+cta_button: "Download now",
+footer_text: "Revivo · made with ❤️ for those who don't want to lose their memories",
+github: "GitHub",
+support: "Support me on Ko-Fi",
+},
+es: {
+page_title: "Revivo · Recupera tus chats de WhatsApp",
+brand_name: "Revivo",
+hero_title: "Revive tus conversaciones<br />incluso después de perderlas",
+hero_subtitle: "Importa el archivo de exportación de WhatsApp y recupera todo el historial, fotos y mensajes. Pensado para quienes perdieron sus chats y quieren recuperarlos.",
+btn_download_app: "Descarga la app",
+btn_learn_more: "Descubre más",
+features_label: "Características",
+features_title: "Todo lo que necesitas para recuperar tus chats",
+features_subtitle: "Revivo convierte el archivo de exportación de WhatsApp en un chat completo con mensajes, medios y favoritos.",
+feature_import_title: "Importar desde archivo",
+feature_import_desc: "Sube el archivo .txt o .zip que recibes de WhatsApp (Exportar chat) y la app lo lee automáticamente.",
+feature_recovery_title: "Recuperación completa",
+feature_recovery_desc: "Recupera todos los mensajes, fechas, remitentes y medios adjuntos (imágenes, videos, audio).",
+feature_favorites_title: "Favoritos y organización",
+feature_favorites_desc: "Marca mensajes importantes como favoritos, fija chats en la parte superior y busca rápidamente.",
+feature_themes_title: "Temas personalizables",
+feature_themes_desc: "Elige el fondo y el color de las burbujas para cada chat. La app se adapta al tema oscuro o claro.",
+feature_search_title: "Búsqueda avanzada",
+feature_search_desc: "Busca mensajes por palabra, filtra por fecha y visualiza los favoritos en una sección dedicada.",
+ai_label: "Inteligencia artificial",
+ai_title: "Tus chats, ahora con una IA a tu lado",
+ai_subtitle: "Transcribe los audios y encuentra cualquier cosa preguntándoselo directamente a la IA, sin desplazarte entre miles de mensajes.",
+ai_transcribe_title: "Transcripción de audios",
+ai_transcribe_desc: "Convierte los mensajes de voz en texto con un toque, para poder leerlos incluso cuando no puedes escucharlos.",
+ai_search_title: "Pregunta a la IA",
+ai_search_desc: "Escribe a la IA una pregunta en lenguaje natural y encuentra al instante mensajes, fechas y detalles dentro de tus chats.",
+ai_voice_title: "Busca también en los audios",
+ai_voice_desc: "La IA también encuentra lo que se dijo en los audios, siempre que los hayas escuchado: una vez escuchados, se pueden buscar.",
+ai_note: "Las funciones de IA están pensadas para ayudarte a recuperar tus recuerdos: la búsqueda en audios solo funciona con los que has escuchado.",
+wrapped_label: "WhatsApp Wrapped",
+wrapped_title: "Tu año en chat, de un vistazo",
+wrapped_subtitle: "Descubre cómo escribes de verdad: Revivo analiza tus conversaciones y las convierte en estadísticas para compartir.",
+wrapped_p1: "Cuántos mensajes has intercambiado y con quién",
+wrapped_p2: "Las palabras y emojis que más usas",
+wrapped_p3: "Las horas en las que más chateas",
+how_label: "Cómo funciona",
+how_title: "Recupera tus chats en 3 pasos",
+how_subtitle: "Sigue esta guía para devolver la vida a tus conversaciones de WhatsApp.",
+step1_title: "Exporta el chat desde WhatsApp",
+step1_desc: 'Abre el chat que quieres guardar, toca <strong>Más</strong> &gt; <strong>Exportar chat</strong> y elige si incluir los medios. WhatsApp creará un archivo <code>.txt</code> o <code>.zip</code>.',
+step2_title: "Recibe el archivo de un amigo / familiar",
+step2_desc: "Si perdiste el chat, pide a alguien que aún esté en el grupo que lo exporte y te lo envíe (por email, AirDrop, el propio WhatsApp, etc.). Revivo funciona con cualquier archivo de exportación.",
+step3_title: "Importa y recupera todo",
+step3_desc: 'Abre Revivo, haz clic en <strong>"Nuevo chat"</strong>, selecciona el archivo y confirma. La app reconstruirá la conversación con mensajes, fechas, medios y favoritos. ¡Ahora el chat es tuyo de nuevo!',
+cta_title: "¿Listo para revivir tus chats?",
+cta_subtitle: "Descarga Revivo gratis y recupera todas tus conversaciones de WhatsApp.",
+cta_button: "Descarga ahora",
+footer_text: "Revivo · hecho con ❤️ para quienes no quieren perder sus recuerdos",
+github: "GitHub",
+support: "Apóyame en Ko-Fi",
+},
+};
+
+const LANG_STORAGE_KEY = "revivo_lang";
+
+function detectLanguage() {
+  const prefs = navigator.languages && navigator.languages.length
+    ? navigator.languages : [navigator.language || "en"];
+  for (const l of prefs) {
+    const code = (l || "").slice(0, 2).toLowerCase();
+    if (TRANSLATIONS[code]) return code;
+  }
+  return "en";
+}
+
+function getInitialLanguage() {
+  try {
+    const saved = localStorage.getItem(LANG_STORAGE_KEY);
+    if (saved && TRANSLATIONS[saved]) return saved;
+  } catch (e) {}
+  return detectLanguage();
+}
+
+function setLanguage(lang, save) {
+  if (!TRANSLATIONS[lang]) lang = "en";
+  const t = TRANSLATIONS[lang];
+  if (save) { try { localStorage.setItem(LANG_STORAGE_KEY, lang); } catch (e) {} }
+  document.documentElement.lang = lang;
+  document.title = t.page_title;
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    const v = t[el.getAttribute("data-i18n")];
+    if (v !== undefined) el.textContent = v;
+  });
+  document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+    const v = t[el.getAttribute("data-i18n-html")];
+    if (v !== undefined) el.innerHTML = v;
+  });
+  document.getElementById("footer-text").textContent = new Date().getFullYear() + " · " + t.footer_text;
+  document.querySelectorAll(".lang-switcher button").forEach((btn) => {
+    btn.classList.toggle("active", btn.getAttribute("data-lang") === lang);
+  });
+}
+
+setLanguage(getInitialLanguage(), false);
+
+document.querySelectorAll(".lang-switcher button").forEach((btn) => {
+  btn.addEventListener("click", function () {
+    setLanguage(this.getAttribute("data-lang"), true);
+  });
+});
+
+document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+  anchor.addEventListener("click", function (e) {
+    const id = this.getAttribute("href");
+    if (id === "#" || !id) return;
+    const target = document.querySelector(id);
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  });
+});
+</script>
+</body>
+</html>
